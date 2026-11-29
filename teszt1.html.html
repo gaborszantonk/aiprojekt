@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Önellenőrző teszt – Első projektalkalom</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --text: #202b3c;
+      --muted: #59677a;
+      --accent: #2457a6;
+      --border: #d8e0eb;
+      --correct: #176b3a;
+      --incorrect: #a52b2b;
+      --soft: #e8eef8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 900px; margin: 0 auto; }
+    header, .question, #result {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    header { padding: 1.5rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0 0 .5rem; line-height: 1.2; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    h2 { font-size: 1.12rem; margin: 0 0 .8rem; }
+    p { margin: .4rem 0; }
+    .muted { color: var(--muted); }
+    .student { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .student label { flex: 1 1 220px; }
+    input[type="text"] {
+      display: block; width: 100%; margin-top: .3rem; padding: .65rem;
+      border: 1px solid var(--border); border-radius: 8px; font: inherit;
+    }
+    .question { padding: 1.2rem 1.3rem; margin: 1rem 0; }
+    .qtype { color: var(--muted); font-size: .83rem; margin-bottom: .35rem; }
+    .options { display: grid; gap: .55rem; }
+    .options label {
+      display: flex; align-items: flex-start; gap: .65rem;
+      padding: .55rem .65rem; border-radius: 8px; cursor: pointer;
+    }
+    .options label:hover { background: var(--soft); }
+    input[type="radio"], input[type="checkbox"] { margin-top: .32rem; accent-color: var(--accent); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre {
+      overflow-x: auto; padding: 1rem; border-radius: 9px;
+      background: #172235; color: #f3f6fb; font-size: .9rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0; }
+    button {
+      border: 0; border-radius: 9px; padding: .75rem 1.1rem;
+      font: inherit; font-weight: 650; cursor: pointer;
+    }
+    #check { background: var(--accent); color: white; }
+    #reset { background: #e1e7f0; color: var(--text); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #82aef3; outline-offset: 2px; }
+    #result { display: none; padding: 1.3rem; margin-top: 1rem; }
+    #result h2 { margin-bottom: .4rem; }
+    .score { font-size: 1.5rem; font-weight: 750; }
+    .feedback { border-top: 1px solid var(--border); padding-top: .8rem; margin-top: .8rem; }
+    .good { color: var(--correct); font-weight: 700; }
+    .bad { color: var(--incorrect); font-weight: 700; }
+    .explanation { color: var(--muted); margin-top: .25rem; }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 1.5rem; }
+    @media (max-width: 560px) {
+      body { padding: 1rem .7rem 2rem; }
+      header, .question { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="qtype">1. projektalkalom · Önellenőrzés</p>
+    <h1>GitHub és az első weboldal</h1>
+    <p class="muted">Válaszolj a 10 kérdésre! A rádiógombos kérdéseknél egy, a jelölőnégyzeteseknél több helyes válasz is lehet. A teszt végén ellenőrizheted az eredményedet és elolvashatod a magyarázatokat.</p>
+    <div class="student">
+      <label>Név
+        <input type="text" id="studentName" autocomplete="name" placeholder="Írd be a neved">
+      </label>
+      <label>Dátum
+        <input type="text" id="testDate" placeholder="ÉÉÉÉ. HH. NN.">
+      </label>
+    </div>
+  </header>
+
+  <form id="quiz">
+    <section class="question" data-question="q1">
+      <div class="qtype">1. kérdés · Egy helyes válasz</div>
+      <h2>Mi a GitHub elsődleges szerepe ebben a projektben?</h2>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> Képek automatikus megrajzolása.</label>
+        <label><input type="radio" name="q1" value="b"> A projekt fájljainak tárolása, kezelése és megosztása.</label>
+        <label><input type="radio" name="q1" value="c"> A számítógép operációs rendszerének frissítése.</label>
+        <label><input type="radio" name="q1" value="d"> Internetkapcsolat biztosítása.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q2">
+      <div class="qtype">2. kérdés · Egy helyes válasz</div>
+      <h2>Mit nevezünk repositorynak (tárolónak) a GitHubon?</h2>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> Egyetlen HTML-címkét.</label>
+        <label><input type="radio" name="q2" value="b"> A weboldal látogatottságát mérő számlálót.</label>
+        <label><input type="radio" name="q2" value="c"> A projekthez tartozó fájlokat és azok változatait tartalmazó tárolót.</label>
+        <label><input type="radio" name="q2" value="d"> Egy internetes böngészőt.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q3">
+      <div class="qtype">3. kérdés · Egy helyes válasz</div>
+      <h2>Mire használjuk a GitHub Pages szolgáltatást?</h2>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> A repository tartalmából weboldalt teszünk közzé az interneten.</label>
+        <label><input type="radio" name="q3" value="b"> A HTML-kódot automatikusan magyarra fordítjuk.</label>
+        <label><input type="radio" name="q3" value="c"> Jelszót készítünk a számítógépünkhöz.</label>
+        <label><input type="radio" name="q3" value="d"> Képeket tömörítünk.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q4">
+      <div class="qtype">4. kérdés · Több helyes válasz</div>
+      <h2>Mely állítások igazak a weboldal publikálására?</h2>
+      <div class="options">
+        <label><input type="checkbox" name="q4" value="a"> A publikálás után a weboldal egy internetes címen elérhetővé válhat.</label>
+        <label><input type="checkbox" name="q4" value="b"> A publikáláshoz a projekt fájljainak a megfelelő repositoryban kell lenniük.</label>
+        <label><input type="checkbox" name="q4" value="c"> A publikálás azt jelenti, hogy a weboldal csak a saját számítógépemen nyitható meg.</label>
+        <label><input type="checkbox" name="q4" value="d"> A publikált oldalt érdemes a böngészőben is ellenőrizni.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q5">
+      <div class="qtype">5. kérdés · Egy helyes válasz</div>
+      <h2>Mi a HTML feladata egy weboldalon?</h2>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a"> A weboldal tartalmának és szerkezetének leírása.</label>
+        <label><input type="radio" name="q5" value="b"> Kizárólag a színek és betűtípusok beállítása.</label>
+        <label><input type="radio" name="q5" value="c"> Kizárólag a weboldal animálása.</label>
+        <label><input type="radio" name="q5" value="d"> A számítógép vírusvédelme.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q6">
+      <div class="qtype">6. kérdés · Egy helyes válasz</div>
+      <h2>Miért különösen fontos az <code>index.html</code> fájl a projektben?</h2>
+      <div class="options">
+        <label><input type="radio" name="q6" value="a"> Mert ebben kell tárolni az összes képet.</label>
+        <label><input type="radio" name="q6" value="b"> Mert ez minden esetben a weboldal stíluslapja.</label>
+        <label><input type="radio" name="q6" value="c"> Mert gyakran ez a webhely kezdőoldalának alapértelmezett fájlneve.</label>
+        <label><input type="radio" name="q6" value="d"> Mert csak ez a fájltípus nyitható meg böngészőben.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q7">
+      <div class="qtype">7. kérdés · Több helyes válasz</div>
+      <h2>Melyek HTML-elemeket jelölő címkék (tagek)?</h2>
+      <div class="options">
+        <label><input type="checkbox" name="q7" value="a"> <code>&lt;h1&gt;</code></label>
+        <label><input type="checkbox" name="q7" value="b"> <code>&lt;body&gt;</code></label>
+        <label><input type="checkbox" name="q7" value="c"> <code>style.css</code></label>
+        <label><input type="checkbox" name="q7" value="d"> <code>&lt;p&gt;</code></label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q8">
+      <div class="qtype">8. kérdés · Egy helyes válasz</div>
+      <h2>Melyik állítás írja le helyesen a <code>head</code> és a <code>body</code> szerepét?</h2>
+      <div class="options">
+        <label><input type="radio" name="q8" value="a"> A <code>head</code> a látható szöveg helye, a <code>body</code> pedig a böngésző beállításait tartalmazza.</label>
+        <label><input type="radio" name="q8" value="b"> A <code>head</code> dokumentumadatokat és hivatkozásokat tartalmaz, a <code>body</code> pedig a weboldal megjelenő tartalmát.</label>
+        <label><input type="radio" name="q8" value="c"> A két elemnek pontosan ugyanaz a feladata.</label>
+        <label><input type="radio" name="q8" value="d"> A <code>head</code> és a <code>body</code> nem része a HTML-dokumentumnak.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q9">
+      <div class="qtype">9. kérdés · Egy helyes válasz</div>
+      <h2>Mit eredményez a következő HTML-részlet?</h2>
+      <pre><code>&lt;h1&gt;Az első weboldalam&lt;/h1&gt;
+&lt;p&gt;Üdvözöllek az oldalamon!&lt;/p&gt;</code></pre>
+      <div class="options">
+        <label><input type="radio" name="q9" value="a"> Két képet jelenít meg egymás mellett.</label>
+        <label><input type="radio" name="q9" value="b"> Egy fő címsort és alatta egy bekezdést jelenít meg.</label>
+        <label><input type="radio" name="q9" value="c"> Kizárólag a böngészőlap címét módosítja.</label>
+        <label><input type="radio" name="q9" value="d"> Hibát okoz, mert a HTML-ben nem lehet magyar szöveget használni.</label>
+      </div>
+    </section>
+
+    <section class="question" data-question="q10">
+      <div class="qtype">10. kérdés · Több helyes válasz</div>
+      <h2>Mely állítások igazak a HTML-címsorokra és a bekezdésre?</h2>
+      <div class="options">
+        <label><input type="checkbox" name="q10" value="a"> A <code>&lt;h1&gt;</code> általában a legfontosabb, legmagasabb szintű címsor.</label>
+        <label><input type="checkbox" name="q10" value="b"> A <code>&lt;p&gt;</code> bekezdést jelöl.</label>
+        <label><input type="checkbox" name="q10" value="c"> A <code>&lt;h6&gt;</code> magasabb szintű címsor, mint a <code>&lt;h1&gt;</code>.</label>
+        <label><input type="checkbox" name="q10" value="d"> A címsorok <code>&lt;h1&gt;</code>-től <code>&lt;h6&gt;</code>-ig terjednek.</label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="check">Teszt kiértékelése</button>
+      <button type="reset" id="reset">Válaszok törlése</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <h2>Eredmény</h2>
+    <p id="score" class="score"></p>
+    <p id="message"></p>
+    <div id="details"></div>
+  </section>
+
+  <footer>
+    Ez a teszt gyakorlásra és önellenőrzésre készült. A több helyes választ tartalmazó kérdés csak akkor ér pontot, ha minden helyes választ megjelöltél, és hibás választ nem jelöltél be.
+  </footer>
+</main>
+
+<script>
+(() => {
+  const answers = {
+    q1: { correct: ["b"], explanation: "A GitHub a projekt fájljainak tárolására, változásainak követésére és megosztására használható." },
+    q2: { correct: ["c"], explanation: "A repository a projekt fájljait és azok változatait összefogó tároló." },
+    q3: { correct: ["a"], explanation: "A GitHub Pages a repositoryban tárolt webes fájlokból nyilvánosan elérhető weboldalt tud közzétenni." },
+    q4: { correct: ["a", "b", "d"], explanation: "A publikált oldalt internetes címen lehet elérni, a fájloknak a megfelelő repositoryban kell lenniük, és a működést ellenőrizni kell." },
+    q5: { correct: ["a"], explanation: "A HTML a weboldal tartalmának és szerkezetének leírására szolgál. A megjelenés részletes formázását jellemzően CSS végzi." },
+    q6: { correct: ["c"], explanation: "Az index.html gyakori alapértelmezett kezdőfájl: a tárhelyszolgáltatás sok esetben ezt jeleníti meg a webhely főoldalaként." },
+    q7: { correct: ["a", "b", "d"], explanation: "A h1, body és p HTML-címkék. A style.css egy CSS-fájl neve, nem HTML-címke." },
+    q8: { correct: ["b"], explanation: "A head a dokumentumhoz kapcsolódó adatokat és hivatkozásokat tartalmazza; a bodyban található a weboldal megjelenő tartalma." },
+    q9: { correct: ["b"], explanation: "A h1 fő címsort, a p bekezdést jelöl, ezért a böngésző egy címsort és alatta egy bekezdést jelenít meg." },
+    q10: { correct: ["a", "b", "d"], explanation: "A h1–h6 hat címsorszintet jelöl, a h1 a legmagasabb szintű, a p pedig bekezdést jelöl." }
+  };
+
+  const form = document.getElementById("quiz");
+  const result = document.getElementById("result");
+
+  function selectedValues(name) {
+    return [...form.querySelectorAll(`[name="${name}"]:checked`)]
+      .map(input => input.value).sort();
+  }
+
+  document.getElementById("check").addEventListener("click", () => {
+    let score = 0;
+    let answered = 0;
+    const details = document.getElementById("details");
+    details.replaceChildren();
+
+    Object.entries(answers).forEach(([name, item], index) => {
+      const selected = selectedValues(name);
+      const correct = [...item.correct].sort();
+      const isCorrect = selected.length === correct.length &&
+        selected.every((value, i) => value === correct[i]);
+
+      if (selected.length) answered++;
+      if (isCorrect) score++;
+
+      const block = document.createElement("div");
+      block.className = "feedback";
+
+      const heading = document.createElement("p");
+      heading.className = isCorrect ? "good" : "bad";
+      heading.textContent = `${index + 1}. kérdés: ${isCorrect ? "Helyes" : "Nem teljesen helyes"}`;
+      block.appendChild(heading);
+
+      const explanation = document.createElement("p");
+      explanation.className = "explanation";
+      explanation.textContent = item.explanation;
+      block.appendChild(explanation);
+
+      if (!isCorrect) {
+        const correctLine = document.createElement("p");
+        correctLine.className = "explanation";
+        correctLine.textContent = `Helyes válasz(ok): ${correct.join(", ").toUpperCase()}.`;
+        block.appendChild(correctLine);
+      }
+      details.appendChild(block);
+    });
+
+    document.getElementById("score").textContent = `${score} / 10 pont`;
+    const percent = score * 10;
+    let message = `Elért eredmény: ${percent}%. `;
+    if (score >= 9) message += "Kiváló! Magabiztosan érted az alapfogalmakat.";
+    else if (score >= 7) message += "Jó eredmény. Nézd át a hibás válaszok magyarázatát.";
+    else if (score >= 5) message += "Alakul! Érdemes újra átnézned az elméleti anyagot.";
+    else message += "Gyakorold még az alapfogalmakat, majd próbáld újra a tesztet.";
+    message += ` Megválaszolt kérdések: ${answered}/10.`;
+    document.getElementById("message").textContent = message;
+
+    result.style.display = "block";
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  form.addEventListener("reset", () => {
+    result.style.display = "none";
+    document.getElementById("details").replaceChildren();
+  });
+})();
+</script>
+</body>
+</html>
