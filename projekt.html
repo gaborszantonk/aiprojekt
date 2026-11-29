@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A mesterséges intelligenciával támogatott weboldalkészítési projekt feladatai és tanulási segédletei.">
+  <title>Projekt | Tanítás és digitális tanulás</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Tanítás és digitális tanulás</a>
+    <nav aria-label="Fő navigáció">
+      <a href="index.html">Bemutatkozás</a>
+      <a href="galeria.html">Képgaléria</a>
+      <a href="robinson.html">Robinson Crusoe</a>
+      <a class="active" href="projekt.html" aria-current="page">Projekt</a>
+    </nav>
+    <button class="theme-toggle" type="button">Sötét mód</button>
+  </header>
+
+  <main class="literature">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Alkotás és tanulás MI-támogatással</p>
+        <h1>Készíts saját weboldalt!</h1>
+        <p class="lead">A projekt során egy általad választott témára épülő, többoldalas weboldalt tervezel, készítesz el és publikálsz. A mesterséges intelligencia segít a munkában, de a döntéseket neked kell meghoznod.</p>
+        <a class="cta" href="#feladat">A projektfeladat megtekintése</a>
+      </div>
+      <aside class="panel">
+        <h2>A projekt célja</h2>
+        <p>Ismerd meg a weboldalak felépítésének alapjait, tanulj meg együtt dolgozni egy LLM-mel, értelmezd és módosítsd a generált kódot, majd tedd közzé az elkészült munkádat.</p>
+        <p><strong>A lényeg:</strong> ne csak elkészíttesd az oldalt az MI-vel, hanem értsd is, mit hoztatok létre együtt.</p>
+      </aside>
+    </section>
+
+    <section id="feladat">
+      <p class="eyebrow">01 · A feladat</p>
+      <h2>Projektfeladat</h2>
+      <p>Készíts egy önálló témára épülő, többoldalas weboldalt egy általad választott témában!</p>
+      <p>A weboldal megtervezéséhez, tartalmának kialakításához, a HTML- és CSS-kód elkészítéséhez, valamint az interaktív funkciók megvalósításához használj mesterséges intelligenciát!</p>
+      <p>A munkád során ismerkedj meg a weboldalak felépítésének alapjaival, tanuld meg értelmezni és módosítani az MI által generált kódot, majd publikáld az elkészült weboldalt az interneten, a GitHub Pages segítségével.</p>
+      <p>A projekt végére egy működő, saját tervezésű, interneten bárki számára elérhető weboldalt kell létrehoznod.</p>
+      <p><a class="cta" href="projektfeladat.md" download>Projektfeladat letöltése (MD)</a></p>
+    </section>
+
+    <section id="kovetelmenyek">
+      <p class="eyebrow">02 · Mire figyelj?</p>
+      <h2>A kész weboldallal szembeni követelmények</h2>
+      <div class="cards">
+        <article class="panel">
+          <h3>Oldalszerkezet</h3>
+          <p>Legalább három különálló HTML-oldal. Minden oldalon legyen következetes navigáció, amelyről a többi oldal is elérhető.</p>
+        </article>
+        <article class="panel">
+          <h3>Tartalom</h3>
+          <p>Legyen minden oldalnak jól meghatározható témája, címe, alcímei és értelmesen tagolt, a témához illő szövege.</p>
+        </article>
+        <article class="panel">
+          <h3>Képek</h3>
+          <p>Legalább két témához illő kép szükséges. Közülük legalább egyet MI-vel kell generálnod. A képekhez írj értelmes alternatív szöveget is.</p>
+        </article>
+        <article class="panel">
+          <h3>Arculat és mobilnézet</h3>
+          <p>Alakíts ki egységes, jól olvasható megjelenést. Az oldal asztali gépen és mobiltelefonon is legyen használható.</p>
+        </article>
+        <article class="panel">
+          <h3>Interaktivitás</h3>
+          <p>JavaScript segítségével készíts sötét/világos mód váltást. Képgaléria vagy képlapozó kiegészítésként készíthető.</p>
+        </article>
+        <article class="panel">
+          <h3>Publikálás</h3>
+          <p>Tedd közzé a weboldalt GitHub Pages segítségével. A kész webhely nyilvános címét add meg a projekt leadásakor.</p>
+        </article>
+      </div>
+      <div class="note" style="margin-top:1.2rem">
+        <strong>Ne feledd!</strong> A generált kép fontos promptját és a kiválasztásának rövid indoklását rögzítsd a promptnaplódban. A munka során a fontos LLM-interakciókat is dokumentáld.
+      </div>
+    </section>
+
+    <section id="elmelet">
+      <p class="eyebrow">03 · Tanulási segédlet</p>
+      <h2>Elméleti ismeretek</h2>
+      <p>A projekt során fokozatosan ismerkedsz meg a weboldalkészítés fogalmaival. Nem kész definíciókat kapsz: a feladatod, hogy az LLM segítségével megkeresd a válaszokat, megértsd a magyarázatokat, majd a saját szavaiddal rögzítsd a tanultakat.</p>
+
+      <div class="panel">
+        <h3>Az első projektóra témái</h3>
+        <ul>
+          <li><strong>GitHub és publikálás:</strong> GitHub, repository, GitHub Pages, publikálás.</li>
+          <li><strong>HTML-alapok:</strong> HTML, HTML-dokumentum, <code>index.html</code>, HTML-elem és címke.</li>
+          <li><strong>A HTML-dokumentum részei:</strong> <code>head</code>, <code>body</code>, címsorok (<code>h1</code>–<code>h6</code>) és bekezdés (<code>p</code>).</li>
+          <li><strong>Kódértelmezés:</strong> egy rövid HTML-dokumentum részeinek felismerése és magyarázata.</li>
+        </ul>
+        <p><a class="cta" href="elmelet.md" download>Elméleti ismeretek letöltése (MD)</a></p>
+      </div>
+
+      <h3>Hogyan dolgozz az elméleti dokumentummal?</h3>
+      <ol>
+        <li>Töltsd le az <code>elmelet.md</code> fájlt.</li>
+        <li>Nyisd meg egy szövegszerkesztőben vagy Markdown-szerkesztőben.</li>
+        <li>Az egyes fogalmakhoz tartozó kérdések alapján kérj magyarázatot egy LLM-től.</li>
+        <li>Ha nem érted a választ, kérj egyszerűbb magyarázatot vagy példát.</li>
+        <li>A megértett tartalmat a saját szavaiddal írd be a dokumentumba, és kapcsolj hozzá példát a saját projektedből.</li>
+      </ol>
+      <div class="note">
+        <strong>Fontos:</strong> az LLM válasza nem automatikusan ellenőrzött tény. Kérdezz vissza, vesd össze a magyarázatokat, és ellenőrizd a tanultakat a saját weboldaladon is. A cél az, hogy önállóan el tudd magyarázni, mit jelentenek az alapfogalmak.
+      </div>
+    </section>
+
+    <section id="dokumentacio">
+      <p class="eyebrow">04 · A munkád nyomai</p>
+      <h2>Dokumentáld a tanulási folyamatot!</h2>
+      <div class="cards">
+        <article class="panel">
+          <h3>Elméleti ismeretek</h3>
+          <p>Ebben a dokumentumban gyűjtsd össze az új fogalmak magyarázatát a saját szavaiddal, és írj hozzájuk példát a projektedből.</p>
+          <p><a href="elmelet.md" download>elmelet.md letöltése</a></p>
+        </article>
+        <article class="panel">
+          <h3>Promptnapló</h3>
+          <p>Rögzítsd a fontosabb LLM-kéréseidet, a kapott válaszok lényegét, valamint azt, hogy mit fogadtál el, mit módosítottál vagy vetettél el – és miért.</p>
+        </article>
+      </div>
+      <p>A promptnaplóban különösen fontos a képgeneráláshoz használt prompt és a kiválasztott kép indoklása. Nem kell minden apró kérdést feljegyezned: a lényeges döntések és tanulási helyzetek kerüljenek bele.</p>
+    </section>
+  </main>
+
+  <footer>Projektmunka · Weboldalkészítés mesterséges intelligencia segítségével</footer>
+</body>
+</html>
